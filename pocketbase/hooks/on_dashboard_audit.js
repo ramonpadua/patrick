@@ -1,0 +1,21 @@
+onRecordAfterCreateSuccess((e) => {
+  const auditCol = $app.findCollectionByNameOrId('audit_logs')
+  const log = new Record(auditCol)
+  log.set('event_name', 'dashboard_layout_created')
+  log.set('user_id', e.record.getString('usuario_id'))
+  log.set('resource_id', e.record.id)
+  log.set('collection_name', 'dashboards')
+  $app.save(log)
+  return e.next()
+}, 'dashboards')
+
+onRecordAfterUpdateSuccess((e) => {
+  const auditCol = $app.findCollectionByNameOrId('audit_logs')
+  const log = new Record(auditCol)
+  log.set('event_name', 'dashboard_layout_updated')
+  log.set('user_id', e.record.getString('usuario_id'))
+  log.set('resource_id', e.record.id)
+  log.set('collection_name', 'dashboards')
+  $app.save(log)
+  return e.next()
+}, 'dashboards')
